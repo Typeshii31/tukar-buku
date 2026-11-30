@@ -69,7 +69,10 @@ include '../includes/header.php';
 ?>
 
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
-    <h4 class="fw-bold mb-0">Daftar Moderasi Buku</h4>
+    <div class="d-flex align-items-center gap-2">
+        <a href="index.php" class="btn btn-light border btn-sm fw-semibold"><i class="bi bi-arrow-left"></i></a>
+        <h4 class="fw-bold mb-0">Daftar Moderasi Buku</h4>
+    </div>
     <form method="GET" action="moderasi_buku.php" class="d-flex gap-2" style="max-width: 380px;">
         <input type="text" name="q" class="form-control form-control-sm" placeholder="Cari judul buku atau pemilik..." value="<?= e($search) ?>">
         <button type="submit" class="btn btn-tb-primary btn-sm">Cari</button>

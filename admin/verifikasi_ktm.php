@@ -34,6 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$alasan, $currentUser['id'], $userId]);
             $_SESSION['flash_success'] = 'Pendaftaran akun mahasiswa telah ditolak.';
         }
+    } elseif ($decision === 'make_admin') {
+        $stmt = $pdo->prepare("
+            UPDATE users 
+            SET role = 'Admin', status_akun = 'Terverifikasi', alasan_penolakan = NULL
+            WHERE id = ? AND role = 'Member'
+        ");
+        $stmt->execute([$userId]);
+        $_SESSION['flash_success'] = 'Akun berhasil dijadikan Administrator.';
     }
     header("Location: verifikasi_ktm.php");
     exit;
@@ -57,7 +65,10 @@ $pageTitle = 'Verifikasi Akun & KTM - Admin TukarBuku';
 include '../includes/header.php';
 ?>
 
-<h4 class="fw-bold mb-3">Manajemen & Persetujuan Akun Mahasiswa</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h4 class="fw-bold mb-0">Manajemen & Persetujuan Akun Mahasiswa</h4>
+    <a href="index.php" class="btn btn-light border btn-sm fw-semibold"><i class="bi bi-arrow-left me-1"></i>Kembali ke Dashboard</a>
+</div>
 
 <div class="card border-0 shadow-sm rounded-4 mb-4">
     <div class="card-header bg-white py-3">
@@ -197,6 +208,7 @@ include '../includes/header.php';
                     <th>Program Studi</th>
                     <th>Status Akun</th>
                     <th>Keterangan</th>
+                    <th>Hak Akses</th>
                 </tr>
             </thead>
             <tbody>
@@ -212,6 +224,17 @@ include '../includes/header.php';
                             <?php endif; ?>
                         </td>
                         <td class="text-muted"><?= e($pu['alasan_penolakan'] ?: 'KTM valid') ?></td>
+                        <td>
+                            <?php if ($pu['status_akun'] === 'Terverifikasi'): ?>
+                                <form method="POST" action="verifikasi_ktm.php" onsubmit="return confirm('Jadikan <?= e($pu['nama_lengkap']) ?> sebagai Admin?');">
+                                    <input type="hidden" name="user_id" value="<?= $pu['id'] ?>">
+                                    <input type="hidden" name="decision" value="make_admin">
+                                    <button type="submit" class="btn btn-outline-dark btn-sm">Jadikan Admin</button>
+                                </form>
+                            <?php else: ?>
+                                <span class="text-muted">-</span>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

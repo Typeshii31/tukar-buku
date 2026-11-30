@@ -1,6 +1,7 @@
 <?php
 $basePath = $isAdminPage ?? false ? '../' : '';
 $currentPage = basename($_SERVER['PHP_SELF']);
+$watchlistCount = isset($_SESSION['watchlist']) && is_array($_SESSION['watchlist']) ? count($_SESSION['watchlist']) : 0;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -31,6 +32,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <button type="button" class="btn btn-sm text-secondary fw-semibold d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#modalBantuan">Panduan</button>
 
             <?php if (!$currentUser): ?>
+                <a href="<?= $basePath ?>incaran.php" class="bb-profile-btn position-relative" title="Daftar Incaran">
+                    <i class="bi bi-bookmark"></i>
+                    <?php if ($watchlistCount > 0): ?>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;"><?= $watchlistCount ?></span>
+                    <?php endif; ?>
+                </a>
                 <a href="<?= $basePath ?>login.php" class="btn-tb-outline">Masuk</a>
                 <a href="<?= $basePath ?>register.php" class="btn-bb-orange">Daftar</a>
             <?php elseif ($currentUser['role'] === 'Admin'): ?>
@@ -44,10 +51,34 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <a href="<?= $basePath ?>pasang_buku.php" class="btn-bb-orange">
                     <i class="bi bi-plus-lg"></i> Posting Buku
                 </a>
-                <a href="<?= $basePath ?>buku_saya.php" class="bb-profile-btn" title="Buku Saya - <?= e($currentUser['nama_lengkap']) ?>">
-                    <i class="bi bi-person"></i>
+                <a href="<?= $basePath ?>incaran.php" class="bb-profile-btn position-relative" title="Daftar Incaran">
+                    <i class="bi bi-bookmark"></i>
+                    <?php if ($watchlistCount > 0): ?>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;"><?= $watchlistCount ?></span>
+                    <?php endif; ?>
                 </a>
-                <a href="<?= $basePath ?>logout.php" class="btn btn-sm btn-outline-secondary">Keluar</a>
+                <div class="dropdown">
+                    <button class="bb-profile-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Menu Akun">
+                        <i class="bi bi-person"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 small">
+                        <li class="px-3 py-2 border-bottom">
+                            <div class="fw-bold text-dark"><?= e($currentUser['nama_lengkap']) ?></div>
+                            <div class="text-muted" style="font-size: 0.72rem;"><?= e($currentUser['status_akun']) ?></div>
+                        </li>
+                        <li><a class="dropdown-item py-2" href="<?= $basePath ?>buku_saya.php"><i class="bi bi-journal-bookmark me-2"></i>Buku Saya</a></li>
+                        <li>
+                            <a class="dropdown-item py-2 d-flex justify-content-between align-items-center" href="<?= $basePath ?>incaran.php">
+                                <span><i class="bi bi-bookmark me-2"></i>Daftar Incaran</span>
+                                <?php if ($watchlistCount > 0): ?>
+                                    <span class="badge bg-success-subtle text-success rounded-pill"><?= $watchlistCount ?></span>
+                                <?php endif; ?>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li><a class="dropdown-item py-2 text-danger" href="<?= $basePath ?>logout.php"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                    </ul>
+                </div>
             <?php endif; ?>
         </div>
     </div>

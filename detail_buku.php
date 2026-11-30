@@ -127,6 +127,9 @@ include 'includes/header.php';
                         <?= $isSaved ? 'Tersimpan di daftar incaran' : 'Simpan ke daftar incaran' ?>
                     </button>
                 </form>
+                <a href="incaran.php" class="btn btn-light border px-3 py-2 small fw-semibold">
+                    Lihat Daftar Incaran
+                </a>
             </div>
         </div>
     </div>

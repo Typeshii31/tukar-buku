@@ -48,8 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($lokasi === '') {
             $errors[] = 'Lokasi kampus pertemuan (COD) wajib diisi.';
         }
-        if ($preferensi === '') {
-            $errors[] = 'Preferensi buku yang diinginkan wajib diisi.';
+        if ($preferensi === '' || mb_strlen($preferensi) > 255) {
+            $errors[] = 'Preferensi buku yang diinginkan wajib diisi (maksimal 255 karakter).';
         }
 
         $uploadRes = upload_image($_FILES['foto_buku'] ?? [], 'books');
@@ -154,12 +154,15 @@ include 'includes/header.php';
 
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Ingin Ditukar Dengan <span class="text-danger">*</span></label>
-                    <textarea name="preferensi_tukar" rows="2" class="form-control" required placeholder="Contoh: Buku Basis Data, Algoritma, atau novel fiksi" <?= !$isVerified ? 'disabled' : '' ?>><?= e($preferensi) ?></textarea>
+                    <textarea id="preferensi_tukar" name="preferensi_tukar" rows="2" maxlength="255" class="form-control" required placeholder="Contoh: Buku Basis Data, Algoritma, atau novel fiksi" <?= !$isVerified ? 'disabled' : '' ?>><?= e($preferensi) ?></textarea>
+                    <div id="pref_counter" class="form-text text-end"><?= mb_strlen($preferensi) ?>/255 karakter</div>
                 </div>
 
                 <div class="mb-4">
                     <label class="form-label fw-semibold">Foto Sampul Buku (JPG/PNG, maks. 2 MB) <span class="text-danger">*</span></label>
-                    <input type="file" name="foto_buku" class="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required <?= !$isVerified ? 'disabled' : '' ?>>
+                    <input type="file" name="foto_buku" class="form-control js-image-input" data-preview="book_preview" data-error="book_error" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required <?= !$isVerified ? 'disabled' : '' ?>>
+                    <div id="book_error" class="text-danger small mt-1"></div>
+                    <img id="book_preview" src="#" class="img-fluid rounded mt-2 d-none" style="max-height: 180px;" alt="Pratinjau Foto Buku">
                 </div>
 
                 <div class="d-flex justify-content-end gap-2">

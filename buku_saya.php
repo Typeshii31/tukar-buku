@@ -100,10 +100,20 @@ include 'includes/header.php';
             </ul>
 
             <?php if ($currentUser['status_akun'] === 'Terverifikasi'): ?>
-                <a href="pasang_buku.php" class="btn btn-tb-orange w-100">
+                <a href="pasang_buku.php" class="btn btn-tb-orange w-100 mb-3">
                     <i class="bi bi-plus-circle me-1"></i>Posting Buku Baru
                 </a>
             <?php endif; ?>
+
+            <div class="list-group list-group-flush small border-top pt-2">
+                <a href="buku_saya.php" class="list-group-item list-group-item-action px-2 py-2 rounded fw-semibold text-dark bg-light">
+                    <i class="bi bi-journal-bookmark me-2 text-success"></i>Postingan Buku Saya (<?= count($myBooks) ?>)
+                </a>
+                <a href="incaran.php" class="list-group-item list-group-item-action px-2 py-2 rounded d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-bookmark me-2 text-secondary"></i>Daftar Incaran</span>
+                    <span class="badge bg-secondary-subtle text-dark rounded-pill"><?= count($_SESSION['watchlist'] ?? []) ?></span>
+                </a>
+            </div>
         </div>
     </div>
 
