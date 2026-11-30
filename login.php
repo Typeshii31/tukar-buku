@@ -85,13 +85,7 @@ include 'includes/header.php';
                 <button type="submit" class="btn btn-tb-primary w-100 py-2">Masuk</button>
             </form>
 
-            <div class="mt-4 pt-3 border-top small text-muted">
-                <div class="fw-semibold mb-1">Akun Demo (Kata sandi: <code>password123</code>):</div>
-                <div>Admin: <code>admin@tukarbukugundar.ac.id</code></div>
-                <div>Member: <code>rina.aulia@student.gunadarma.ac.id</code></div>
-            </div>
-
-            <p class="text-center small text-muted mt-3 mb-0">
+            <p class="text-center small text-muted mt-4 mb-0">
                 Belum punya akun? <a href="register.php" class="fw-semibold text-decoration-none" style="color: #0F5C54;">Daftar sekarang</a>
             </p>
         </div>
