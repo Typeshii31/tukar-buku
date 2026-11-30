@@ -40,8 +40,14 @@ function upload_image($file, $target_subdir) {
     if ($file['size'] > 2 * 1024 * 1024) {
         return ['status' => false, 'msg' => 'Ukuran berkas maksimal 2 MB.'];
     }
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mime = $finfo->file($file['tmp_name']);
+    $mime = '';
+    if (class_exists('finfo')) {
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $mime = $finfo->file($file['tmp_name']);
+    } elseif (function_exists('getimagesize')) {
+        $imgInfo = @getimagesize($file['tmp_name']);
+        $mime = $imgInfo['mime'] ?? '';
+    }
     $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
     if (!array_key_exists($mime, $allowed)) {
         return ['status' => false, 'msg' => 'Format foto wajib JPG atau PNG.'];
@@ -69,7 +75,8 @@ if (isset($_SESSION['user_id'])) {
         $_SESSION['nama_lengkap'] = $currentUser['nama_lengkap'];
     } else {
         session_destroy();
-        header("Location: login.php");
+        $loginPath = ($isAdminPage ?? false) ? '../login.php' : 'login.php';
+        header("Location: " . $loginPath);
         exit;
     }
 } else {
