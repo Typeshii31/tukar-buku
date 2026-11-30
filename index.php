@@ -10,12 +10,12 @@ $page = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 8;
 $offset = ($page - 1) * $perPage;
 
-// Gunakan View v_katalog_tersedia (hanya buku Tersedia & pemilik Terverifikasi KTM)
-$where = ["1=1"];
+// Kueri katalog publik (hanya buku Tersedia & pemilik Terverifikasi KTM; kompatibel dengan XAMPP maupun InfinityFree tanpa hak CREATE VIEW)
+$where = ["b.status_buku = 'Tersedia'", "u.status_akun = 'Terverifikasi'"];
 $params = [];
 
 if ($q !== '') {
-    $where[] = "(judul_buku LIKE :q1 OR penulis LIKE :q2 OR preferensi_tukar LIKE :q3 OR nama_pemilik LIKE :q4 OR prodi_pemilik LIKE :q5)";
+    $where[] = "(b.judul_buku LIKE :q1 OR b.penulis LIKE :q2 OR b.preferensi_tukar LIKE :q3 OR u.nama_lengkap LIKE :q4 OR u.program_studi LIKE :q5)";
     $params[':q1'] = '%' . $q . '%';
     $params[':q2'] = '%' . $q . '%';
     $params[':q3'] = '%' . $q . '%';
@@ -23,21 +23,42 @@ if ($q !== '') {
     $params[':q5'] = '%' . $q . '%';
 }
 if ($cat_id > 0) {
-    $where[] = "category_id = :cat_id";
+    $where[] = "b.category_id = :cat_id";
     $params[':cat_id'] = $cat_id;
 }
 
 $whereSql = implode(' AND ', $where);
+$baseFrom = "
+    FROM books b
+    JOIN users u ON b.user_id = u.id
+    JOIN categories c ON b.category_id = c.id
+    WHERE $whereSql
+";
 
-$countStmt = $pdo->prepare("SELECT COUNT(*) FROM v_katalog_tersedia WHERE $whereSql");
+$countStmt = $pdo->prepare("SELECT COUNT(*) " . $baseFrom);
 $countStmt->execute($params);
 $totalBooks = (int)$countStmt->fetchColumn();
 $totalPages = max(1, (int)ceil($totalBooks / $perPage));
 
 $sql = "
-    SELECT * FROM v_katalog_tersedia
-    WHERE $whereSql
-    ORDER BY id DESC, created_at DESC
+    SELECT 
+        b.id,
+        b.user_id,
+        b.category_id,
+        b.judul_buku,
+        b.penulis,
+        b.kondisi_buku,
+        b.lokasi_kampus,
+        b.preferensi_tukar,
+        b.foto_buku,
+        b.status_buku,
+        b.created_at,
+        c.nama_kategori,
+        u.nama_lengkap AS nama_pemilik,
+        u.program_studi AS prodi_pemilik,
+        u.whatsapp
+    " . $baseFrom . "
+    ORDER BY b.id DESC, b.created_at DESC
     LIMIT :limit OFFSET :offset
 ";
 $stmt = $pdo->prepare($sql);

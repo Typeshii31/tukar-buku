@@ -1,4 +1,4 @@
--- Basis Data TukarBuku (Sesuai SRS & Desain Sistem)
+-- Basis Data TukarBuku (Versi InfinityFree - Tanpa CREATE DATABASE & CREATE VIEW)
 
 -- Tabel Users
 CREATE TABLE IF NOT EXISTS users (
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS books (
     CONSTRAINT fk_books_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Tabel Log Moderasi Admin (FR-57)
+-- Tabel Log Moderasi Admin
 CREATE TABLE IF NOT EXISTS moderation_logs (
     id INT(11) AUTO_INCREMENT PRIMARY KEY,
     admin_id INT(11) NOT NULL,
@@ -51,29 +51,6 @@ CREATE TABLE IF NOT EXISTS moderation_logs (
     alasan TEXT NOT NULL,
     deleted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
-
--- View Katalog Publik (Sesuai PPT Slide 8 & SRS FR-20)
-CREATE OR REPLACE VIEW v_katalog_tersedia AS
-SELECT 
-    b.id, 
-    b.user_id,
-    b.category_id,
-    b.judul_buku, 
-    b.penulis, 
-    b.kondisi_buku, 
-    b.lokasi_kampus,
-    b.preferensi_tukar, 
-    b.foto_buku,
-    b.status_buku,
-    b.created_at,
-    c.nama_kategori, 
-    u.nama_lengkap AS nama_pemilik, 
-    u.program_studi AS prodi_pemilik,
-    u.whatsapp
-FROM books b
-JOIN users u ON b.user_id = u.id
-JOIN categories c ON b.category_id = c.id
-WHERE b.status_buku = 'Tersedia' AND u.status_akun = 'Terverifikasi';
 
 -- Data Awal Kategori
 INSERT IGNORE INTO categories (id, nama_kategori, deskripsi) VALUES
@@ -84,15 +61,13 @@ INSERT IGNORE INTO categories (id, nama_kategori, deskripsi) VALUES
 (5, 'Novel & Literatur Populer', 'Fiksi, sastra, pengembangan diri, dan bacaan umum');
 
 -- Akun Default (Password semua akun demo: password123)
--- Hash Bcrypt untuk 'password123'
 INSERT IGNORE INTO users (id, nama_lengkap, npm, program_studi, email, whatsapp, password, foto_ktm, role, status_akun) VALUES
 (1, 'Administrator TukarBuku', '00000000', 'Sistem Informasi', 'admin@tukarbukugundar.ac.id', '6281200000000', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', NULL, 'Admin', 'Terverifikasi'),
 (2, 'Rina Aulia', '10124101', 'Sistem Informasi', 'rina.aulia@student.gunadarma.ac.id', '6281234567890', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'demo_ktm_1.jpg', 'Member', 'Terverifikasi'),
 (3, 'Dimas Pratama', '10124102', 'Ilmu Hukum', 'dimas.pratama@student.gunadarma.ac.id', '6281298765432', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'demo_ktm_2.jpg', 'Member', 'Pending'),
 (4, 'Sari Wulandari', '10124103', 'Manajemen', 'sari.wulandari@student.gunadarma.ac.id', '6281347982204', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'demo_ktm_3.jpg', 'Member', 'Terverifikasi');
 
-
--- Data Contoh Buku Aktif (Agar katalog langsung terisi saat demonstrasi dosen)
+-- Data Contoh Buku Aktif
 INSERT IGNORE INTO books (id, user_id, category_id, judul_buku, penulis, kondisi_buku, lokasi_kampus, preferensi_tukar, foto_buku, status_buku) VALUES
 (1, 2, 1, 'Dasar Pemrograman Web Dinamis Menggunakan PHP', 'Abdul Kadir', 'Seperti Baru', 'Perpustakaan Kampus D', 'Buku Basis Data atau Algoritma & Struktur Data', 'demo_buku_1.jpg', 'Tersedia'),
 (2, 4, 2, 'Kalkulus Jilid 1 (Edisi Kesembilan)', 'Purcell & Varberg', 'Baik', 'Kantin Gedung 4 Kampus D', 'Buku Pengantar Akuntansi atau Statistika Dasar', 'demo_buku_2.jpg', 'Tersedia'),
