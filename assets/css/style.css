@@ -1,0 +1,227 @@
+:root {
+    --tb-teal: #0F5C54;
+    --tb-teal-dark: #0A423C;
+    --tb-teal-light: #E6F2F0;
+    --tb-orange: #FF6B2B;
+    --tb-orange-hover: #E55A1E;
+    --tb-bg: #F8F9FA;
+    --tb-border: #E2E8F0;
+}
+
+body {
+    background-color: var(--tb-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1E293B;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar */
+.tb-navbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--tb-border);
+    padding: 0.75rem 0;
+}
+
+.tb-brand {
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--tb-teal) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.tb-brand-icon {
+    background-color: var(--tb-teal);
+    color: #FFFFFF;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.btn-tb-primary {
+    background-color: var(--tb-teal);
+    border-color: var(--tb-teal);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.btn-tb-primary:hover {
+    background-color: var(--tb-teal-dark);
+    border-color: var(--tb-teal-dark);
+    color: #FFFFFF;
+}
+
+.btn-tb-orange {
+    background-color: var(--tb-orange);
+    border-color: var(--tb-orange);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 999px;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+}
+
+.btn-tb-orange:hover {
+    background-color: var(--tb-orange-hover);
+    border-color: var(--tb-orange-hover);
+    color: #FFFFFF;
+}
+
+.btn-tb-outline {
+    border: 1.5px solid var(--tb-teal);
+    color: var(--tb-teal);
+    font-weight: 600;
+    border-radius: 8px;
+    background: #FFFFFF;
+}
+
+.btn-tb-outline:hover {
+    background-color: var(--tb-teal-light);
+    color: var(--tb-teal-dark);
+}
+
+/* Cards Buku */
+.book-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tb-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(15, 92, 84, 0.08);
+}
+
+.book-cover-wrap {
+    position: relative;
+    height: 210px;
+    background-color: #EDF2F7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.book-cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge-status-tersedia {
+    background-color: #DCFCE7;
+    color: #166534;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.35em 0.75em;
+    border-radius: 999px;
+}
+
+.badge-status-ditukar {
+    background-color: #E2E8F0;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.35em 0.75em;
+    border-radius: 999px;
+}
+
+.badge-kategori {
+    background-color: var(--tb-teal-light);
+    color: var(--tb-teal);
+    font-weight: 600;
+    font-size: 0.72rem;
+}
+
+/* Admin Stat Cards (Sesuai Video Frame home-admin) */
+.stat-card-teal {
+    background-color: var(--tb-teal);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+}
+
+.stat-card-teal .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Stepper Pendaftaran (Sesuai Video Frame Daftar1, Daftar2, Daftar3) */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: #64748B;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.step-circle.active {
+    background: var(--tb-teal);
+    color: #FFFFFF;
+}
+
+.step-line {
+    flex: 1;
+    height: 3px;
+    background: #E2E8F0;
+    margin: 0 8px;
+}
+
+.step-line.active {
+    background: var(--tb-teal);
+}
+
+/* Upload Dropzone */
+.upload-box {
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    background: #F8FAFC;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.upload-box:hover {
+    border-color: var(--tb-teal);
+}
+
+footer {
+    background: #FFFFFF;
+    border-top: 1px solid var(--tb-border);
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+}
