@@ -235,35 +235,83 @@ main {
 }
 
 /* Modal / Stepper Daftar Akun */
+.step-indicator,
+.bb-step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.step-circle,
 .bb-step-circle {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     background: #E5E7EB;
     color: #6B7280;
+    flex-shrink: 0;
 }
 
+.step-circle.active,
 .bb-step-circle.active {
     background: var(--bb-green);
     color: #FFFFFF;
 }
 
+.step-line {
+    height: 3px;
+    flex: 1;
+    max-width: 72px;
+    background: #E5E7EB;
+    border-radius: 999px;
+}
+
+.step-line.active {
+    background: var(--bb-green);
+}
+
+/* Badges Status Buku (Buku Saya & Moderasi Admin) */
+.badge-status-tersedia {
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.badge-status-ditukar {
+    background: #F3F4F6;
+    color: #4B5563;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
 /* Admin Stat Cards */
+.stat-card-teal,
 .bb-stat-box {
     background: var(--bb-green);
     color: #FFFFFF;
-    border-radius: 10px;
-    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    padding: 1.15rem 1.35rem;
     position: relative;
+    overflow: hidden;
 }
 
+.stat-number,
 .bb-stat-box .big-num {
-    font-size: 1.75rem;
+    font-size: 1.85rem;
     font-weight: 800;
     margin-top: 0.3rem;
 }

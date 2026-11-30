@@ -112,12 +112,21 @@ include 'includes/header.php';
             </div>
 
             <!-- Stepper Visual (Sesuai Figma Daftar1 - Daftar3) -->
-            <div class="step-indicator px-4">
-                <div class="step-circle active">1</div>
-                <div class="step-line active"></div>
-                <div class="step-circle active">2</div>
-                <div class="step-line active"></div>
-                <div class="step-circle active">3</div>
+            <div class="step-indicator px-3">
+                <div class="text-center">
+                    <div class="step-circle active mx-auto">1</div>
+                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Data Diri</div>
+                </div>
+                <div class="step-line active mb-3"></div>
+                <div class="text-center">
+                    <div class="step-circle active mx-auto">2</div>
+                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Foto KTM</div>
+                </div>
+                <div class="step-line mb-3"></div>
+                <div class="text-center">
+                    <div class="step-circle mx-auto">3</div>
+                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Verifikasi Admin</div>
+                </div>
             </div>
 
             <form method="POST" action="register.php" enctype="multipart/form-data" novalidate>
