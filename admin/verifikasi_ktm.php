@@ -116,84 +116,86 @@ include '../includes/header.php';
                                 </div>
                             </td>
                         </tr>
-
-                        <!-- Modal Pratinjau KTM Ukuran Besar (FR-14) -->
-                        <div class="modal fade" id="modalKtm<?= $u['id'] ?>" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-lg modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title fw-bold">Verifikasi Foto KTM &mdash; <?= e($u['nama_lengkap']) ?></h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body text-center">
-                                        <div class="row text-start bg-light p-3 rounded mb-3 small">
-                                            <div class="col-md-4"><strong>Nama:</strong> <?= e($u['nama_lengkap']) ?></div>
-                                            <div class="col-md-4"><strong>NPM:</strong> <?= e($u['npm']) ?></div>
-                                            <div class="col-md-4"><strong>Prodi:</strong> <?= e($u['program_studi']) ?></div>
-                                        </div>
-                                        <?php if ($u['foto_ktm'] && file_exists('../uploads/ktm/' . $u['foto_ktm'])): ?>
-                                            <img src="../uploads/ktm/<?= e($u['foto_ktm']) ?>" class="img-fluid rounded shadow" alt="KTM <?= e($u['nama_lengkap']) ?>">
-                                        <?php else: ?>
-                                            <div class="alert alert-secondary">Berkas foto KTM tidak ditemukan di direktori peladen (/uploads/ktm/).</div>
-                                        <?php endif; ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal Konfirmasi Setujui (FR-15 & FR-17) -->
-                        <div class="modal fade" id="modalApprove<?= $u['id'] ?>" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title fw-bold">Konfirmasi Verifikasi</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        Apakah Anda yakin identitas dan foto KTM milik <strong><?= e($u['nama_lengkap']) ?> (<?= e($u['npm']) ?>)</strong> valid dan ingin diverifikasi?
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
-                                        <form method="POST" action="verifikasi_ktm.php">
-                                            <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
-                                            <input type="hidden" name="decision" value="approve">
-                                            <button type="submit" class="btn btn-success">Ya, Verifikasi Akun</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal Tolak dengan Alasan Wajib (FR-16 & FR-17) -->
-                        <div class="modal fade" id="modalReject<?= $u['id'] ?>" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <form method="POST" action="verifikasi_ktm.php">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title fw-bold text-danger">Tolak Verifikasi KTM</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p class="small">Apakah Anda yakin ingin menolak pendaftaran <strong><?= e($u['nama_lengkap']) ?></strong>?</p>
-                                            <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
-                                            <input type="hidden" name="decision" value="reject">
-                                            <label class="form-label fw-semibold small">Alasan Penolakan <span class="text-danger">*</span></label>
-                                            <textarea name="alasan_penolakan" class="form-control" rows="3" required placeholder="Contoh: Foto KTM buram atau NPM tidak sesuai."></textarea>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
-                                            <button type="submit" class="btn btn-danger">Simpan Penolakan</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </tbody>
         </table>
     </div>
 </div>
+
+<?php foreach ($pendingUsers as $u): ?>
+    <!-- Modal Pratinjau KTM Ukuran Besar (FR-14) -->
+    <div class="modal fade" id="modalKtm<?= $u['id'] ?>" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Verifikasi Foto KTM &mdash; <?= e($u['nama_lengkap']) ?></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="row text-start bg-light p-3 rounded mb-3 small">
+                        <div class="col-md-4"><strong>Nama:</strong> <?= e($u['nama_lengkap']) ?></div>
+                        <div class="col-md-4"><strong>NPM:</strong> <?= e($u['npm']) ?></div>
+                        <div class="col-md-4"><strong>Prodi:</strong> <?= e($u['program_studi']) ?></div>
+                    </div>
+                    <?php if ($u['foto_ktm'] && file_exists('../uploads/ktm/' . $u['foto_ktm'])): ?>
+                        <img src="../uploads/ktm/<?= e($u['foto_ktm']) ?>" class="img-fluid rounded shadow" alt="KTM <?= e($u['nama_lengkap']) ?>">
+                    <?php else: ?>
+                        <div class="alert alert-secondary">Berkas foto KTM tidak ditemukan di direktori peladen (/uploads/ktm/).</div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Setujui (FR-15 & FR-17) -->
+    <div class="modal fade" id="modalApprove<?= $u['id'] ?>" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Konfirmasi Verifikasi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Apakah Anda yakin identitas dan foto KTM milik <strong><?= e($u['nama_lengkap']) ?> (<?= e($u['npm']) ?>)</strong> valid dan ingin diverifikasi?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
+                    <form method="POST" action="verifikasi_ktm.php">
+                        <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
+                        <input type="hidden" name="decision" value="approve">
+                        <button type="submit" class="btn btn-success">Ya, Verifikasi Akun</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tolak dengan Alasan Wajib (FR-16 & FR-17) -->
+    <div class="modal fade" id="modalReject<?= $u['id'] ?>" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form method="POST" action="verifikasi_ktm.php">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold text-danger">Tolak Verifikasi KTM</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="small">Apakah Anda yakin ingin menolak pendaftaran <strong><?= e($u['nama_lengkap']) ?></strong>?</p>
+                        <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
+                        <input type="hidden" name="decision" value="reject">
+                        <label class="form-label fw-semibold small">Alasan Penolakan <span class="text-danger">*</span></label>
+                        <textarea name="alasan_penolakan" class="form-control" rows="3" required placeholder="Contoh: Foto KTM buram atau NPM tidak sesuai."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-danger">Simpan Penolakan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<?php endforeach; ?>
 
 <!-- Riwayat Akun Terverifikasi / Ditolak -->
 <div class="card border-0 shadow-sm rounded-4">

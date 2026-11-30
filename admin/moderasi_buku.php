@@ -125,70 +125,72 @@ include '../includes/header.php';
                                 </button>
                             </td>
                         </tr>
-
-                        <!-- Modal Detail Buku Admin (Sesuai Figma Frame 25) -->
-                        <div class="modal fade" id="modalDetailAdmin<?= $b['id'] ?>" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-lg modal-dialog-centered">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title fw-bold">Detail Postingan Buku</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        <div class="row g-3">
-                                            <div class="col-md-5 text-center">
-                                                <?php if ($b['foto_buku'] && file_exists('../uploads/books/' . $b['foto_buku'])): ?>
-                                                    <img src="../uploads/books/<?= e($b['foto_buku']) ?>" class="img-fluid rounded" alt="Sampul">
-                                                <?php else: ?>
-                                                    <div class="bg-light p-5 rounded text-muted">Tidak ada foto</div>
-                                                <?php endif; ?>
-                                            </div>
-                                            <div class="col-md-7 small">
-                                                <h5 class="fw-bold"><?= e($b['judul_buku']) ?></h5>
-                                                <p class="text-muted"><?= e($b['penulis'] ?: '-') ?> &bull; Kondisi: <?= e($b['kondisi_buku']) ?></p>
-                                                <table class="table table-sm table-borderless">
-                                                    <tr><td class="text-muted">Pemilik</td><td>: <strong><?= e($b['owner_name']) ?></strong></td></tr>
-                                                    <tr><td class="text-muted">Email</td><td>: <?= e($b['owner_email']) ?></td></tr>
-                                                    <tr><td class="text-muted">No. Telp</td><td>: +<?= e($b['owner_wa']) ?></td></tr>
-                                                    <tr><td class="text-muted">Lokasi COD</td><td>: <?= e($b['lokasi_kampus']) ?></td></tr>
-                                                    <tr><td class="text-muted">Ingin ditukar</td><td>: <?= e($b['preferensi_tukar']) ?></td></tr>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal Hapus Moderasi Admin (Sesuai Figma Frame 20 & FR-55) -->
-                        <div class="modal fade" id="modalModDel<?= $b['id'] ?>" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content">
-                                    <form method="POST" action="moderasi_buku.php">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title fw-bold text-danger">Tolak / Hapus Postingan Buku</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p class="small">Apakah Anda yakin ingin menghapus postingan <strong><?= e($b['judul_buku']) ?></strong> milik <strong><?= e($b['owner_name']) ?></strong>?</p>
-                                            <input type="hidden" name="action" value="moderate_delete">
-                                            <input type="hidden" name="book_id" value="<?= $b['id'] ?>">
-                                            <label class="form-label fw-semibold small">Alasan Penghapusan <span class="text-danger">*</span></label>
-                                            <textarea name="alasan" class="form-control" rows="3" required placeholder="Contoh: Foto buku kurang jelas atau bukan literatur buku."></textarea>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
-                                            <button type="submit" class="btn btn-danger">Hapus Postingan</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </tbody>
         </table>
     </div>
 </div>
+
+<?php foreach ($allBooks as $b): ?>
+    <!-- Modal Detail Buku Admin (Sesuai Figma Frame 25) -->
+    <div class="modal fade" id="modalDetailAdmin<?= $b['id'] ?>" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Detail Postingan Buku</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-5 text-center">
+                            <?php if ($b['foto_buku'] && file_exists('../uploads/books/' . $b['foto_buku'])): ?>
+                                <img src="../uploads/books/<?= e($b['foto_buku']) ?>" class="img-fluid rounded" alt="Sampul">
+                            <?php else: ?>
+                                <div class="bg-light p-5 rounded text-muted">Tidak ada foto</div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="col-md-7 small">
+                            <h5 class="fw-bold"><?= e($b['judul_buku']) ?></h5>
+                            <p class="text-muted"><?= e($b['penulis'] ?: '-') ?> &bull; Kondisi: <?= e($b['kondisi_buku']) ?></p>
+                            <table class="table table-sm table-borderless">
+                                <tr><td class="text-muted">Pemilik</td><td>: <strong><?= e($b['owner_name']) ?></strong></td></tr>
+                                <tr><td class="text-muted">Email</td><td>: <?= e($b['owner_email']) ?></td></tr>
+                                <tr><td class="text-muted">No. Telp</td><td>: +<?= e($b['owner_wa']) ?></td></tr>
+                                <tr><td class="text-muted">Lokasi COD</td><td>: <?= e($b['lokasi_kampus']) ?></td></tr>
+                                <tr><td class="text-muted">Ingin ditukar</td><td>: <?= e($b['preferensi_tukar']) ?></td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus Moderasi Admin (Sesuai Figma Frame 20 & FR-55) -->
+    <div class="modal fade" id="modalModDel<?= $b['id'] ?>" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form method="POST" action="moderasi_buku.php">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold text-danger">Tolak / Hapus Postingan Buku</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="small">Apakah Anda yakin ingin menghapus postingan <strong><?= e($b['judul_buku']) ?></strong> milik <strong><?= e($b['owner_name']) ?></strong>?</p>
+                        <input type="hidden" name="action" value="moderate_delete">
+                        <input type="hidden" name="book_id" value="<?= $b['id'] ?>">
+                        <label class="form-label fw-semibold small">Alasan Penghapusan <span class="text-danger">*</span></label>
+                        <textarea name="alasan" class="form-control" rows="3" required placeholder="Contoh: Foto buku kurang jelas atau bukan literatur buku."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-danger">Hapus Postingan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<?php endforeach; ?>
 
 <?php include '../includes/footer.php'; ?>
