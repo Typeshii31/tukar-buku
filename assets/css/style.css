@@ -1,17 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --tb-teal: #0F5C54;
-    --tb-teal-dark: #0A423C;
-    --tb-teal-light: #E6F2F0;
-    --tb-orange: #FF6B2B;
-    --tb-orange-hover: #E55A1E;
-    --tb-bg: #F8F9FA;
-    --tb-border: #E2E8F0;
+    --bb-green: #145A4A;
+    --bb-green-dark: #0D3F34;
+    --bb-green-soft: #E6F3EF;
+    --bb-orange: #EA580C;
+    --bb-orange-dark: #C2410C;
+    --bb-mint: #16A34A;
+    --bb-bg: #F7FAF9;
+    --bb-card: #FFFFFF;
+    --bb-border: #E5E7EB;
+    --bb-text: #111827;
+    --bb-muted: #6B7280;
 }
 
 body {
-    background-color: var(--tb-bg);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: #1E293B;
+    background-color: var(--bb-bg);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    color: var(--bb-text);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -21,207 +27,250 @@ main {
     flex: 1;
 }
 
-/* Navbar */
-.tb-navbar {
+/* Navbar sesuai Figma */
+.bb-topbar {
     background-color: #FFFFFF;
-    border-bottom: 1px solid var(--tb-border);
-    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--bb-border);
+    padding: 0.65rem 0;
 }
 
-.tb-brand {
+.bb-logo {
     font-weight: 800;
-    font-size: 1.35rem;
-    color: var(--tb-teal) !important;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    font-size: 1.25rem;
+    color: var(--bb-green) !important;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
 }
 
-.tb-brand-icon {
-    background-color: var(--tb-teal);
-    color: #FFFFFF;
-    width: 34px;
-    height: 34px;
+.bb-logo-icon {
+    color: #15803D;
+    font-size: 1.35rem;
+}
+
+.bb-search-pill {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+}
+
+.bb-search-pill input {
+    border-radius: 999px;
+    border: 1px solid #E5E7EB;
+    background-color: #F9FAFB;
+    padding: 0.44rem 1rem 0.44rem 2.3rem;
+    font-size: 0.85rem;
+}
+
+.bb-search-pill .bi-search {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 0.85rem;
+}
+
+/* Unified Button Classes (Figma + Halaman Autentikasi/Admin) */
+.btn-bb-primary,
+.btn-tb-primary {
+    background-color: var(--bb-green);
+    color: #FFFFFF !important;
+    border: none;
     border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 0.5rem 0.95rem;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
+    gap: 0.35rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
-.btn-tb-primary {
-    background-color: var(--tb-teal);
-    border-color: var(--tb-teal);
-    color: #FFFFFF;
-    font-weight: 600;
-    border-radius: 8px;
-}
-
+.btn-bb-primary:hover,
 .btn-tb-primary:hover {
-    background-color: var(--tb-teal-dark);
-    border-color: var(--tb-teal-dark);
-    color: #FFFFFF;
+    background-color: var(--bb-green-dark);
+    color: #FFFFFF !important;
 }
 
+.btn-bb-orange,
 .btn-tb-orange {
-    background-color: var(--tb-orange);
-    border-color: var(--tb-orange);
-    color: #FFFFFF;
-    font-weight: 600;
-    border-radius: 999px;
-    padding-left: 1.1rem;
-    padding-right: 1.1rem;
+    background-color: var(--bb-orange);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 0.5rem 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
+.btn-bb-orange:hover,
 .btn-tb-orange:hover {
-    background-color: var(--tb-orange-hover);
-    border-color: var(--tb-orange-hover);
-    color: #FFFFFF;
+    background-color: var(--bb-orange-dark);
+    color: #FFFFFF !important;
 }
 
 .btn-tb-outline {
-    border: 1.5px solid var(--tb-teal);
-    color: var(--tb-teal);
-    font-weight: 600;
+    background-color: #FFFFFF;
+    color: var(--bb-green) !important;
+    border: 1.5px solid var(--bb-green);
     border-radius: 8px;
-    background: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 0.45rem 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: all 0.15s ease;
 }
 
 .btn-tb-outline:hover {
-    background-color: var(--tb-teal-light);
-    color: var(--tb-teal-dark);
+    background-color: var(--bb-green-soft);
+    color: var(--bb-green-dark) !important;
 }
 
-/* Cards Buku */
-.book-card {
+.bb-profile-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #F3F4F6;
+    color: #374151;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid #E5E7EB;
+}
+
+.bb-profile-btn:hover {
+    background: #E5E7EB;
+    color: #111827;
+}
+
+/* Kartu Buku 4 Kolom sesuai Figma */
+.bb-card-v {
     background: #FFFFFF;
-    border: 1px solid var(--tb-border);
+    border: 1px solid #ECEFF1;
     border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0.85rem;
     height: 100%;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.book-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(15, 92, 84, 0.08);
+.bb-card-v:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20, 90, 74, 0.08);
 }
 
-.book-cover-wrap {
+.bb-thumb-area {
     position: relative;
-    height: 210px;
-    background-color: #EDF2F7;
+    background: #F3F4F6;
+    border-radius: 8px;
+    height: 165px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    margin-bottom: 0.75rem;
 }
 
-.book-cover-wrap img {
+.bb-thumb-area img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.badge-status-tersedia {
-    background-color: #DCFCE7;
-    color: #166534;
-    font-weight: 600;
-    font-size: 0.75rem;
-    padding: 0.35em 0.75em;
-    border-radius: 999px;
-}
-
-.badge-status-ditukar {
-    background-color: #E2E8F0;
-    color: #475569;
-    font-weight: 600;
-    font-size: 0.75rem;
-    padding: 0.35em 0.75em;
-    border-radius: 999px;
-}
-
-.badge-kategori {
-    background-color: var(--tb-teal-light);
-    color: var(--tb-teal);
-    font-weight: 600;
-    font-size: 0.72rem;
-}
-
-/* Admin Stat Cards (Sesuai Video Frame home-admin) */
-.stat-card-teal {
-    background-color: var(--tb-teal);
-    color: #FFFFFF;
-    border-radius: 14px;
-    padding: 1.25rem 1.5rem;
-    position: relative;
-}
-
-.stat-card-teal .stat-number {
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-/* Stepper Pendaftaran (Sesuai Video Frame Daftar1, Daftar2, Daftar3) */
-.step-indicator {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-    position: relative;
-}
-
-.step-circle {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #E2E8F0;
-    color: #64748B;
+.bb-badge-tersedia {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #DCFCE7;
+    color: #15803D;
+    font-size: 0.68rem;
     font-weight: 700;
-    display: flex;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.bb-badge-tersedia.done {
+    background: #F3F4F6;
+    color: #4B5563;
+}
+
+.bb-title-v {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bb-meta-v {
+    font-size: 0.76rem;
+    color: #6B7280;
+    line-height: 1.45;
+}
+
+.bb-meta-v strong {
+    color: #374151;
+    font-weight: 600;
+}
+
+/* Modal / Stepper Daftar Akun */
+.bb-step-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    z-index: 2;
+    font-weight: 700;
+    font-size: 0.8rem;
+    background: #E5E7EB;
+    color: #6B7280;
 }
 
-.step-circle.active {
-    background: var(--tb-teal);
+.bb-step-circle.active {
+    background: var(--bb-green);
     color: #FFFFFF;
 }
 
-.step-line {
-    flex: 1;
-    height: 3px;
-    background: #E2E8F0;
-    margin: 0 8px;
+/* Admin Stat Cards */
+.bb-stat-box {
+    background: var(--bb-green);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    position: relative;
 }
 
-.step-line.active {
-    background: var(--tb-teal);
-}
-
-/* Upload Dropzone */
-.upload-box {
-    border: 2px dashed #CBD5E1;
-    border-radius: 12px;
-    background: #F8FAFC;
-    padding: 1.5rem;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.2s;
-}
-
-.upload-box:hover {
-    border-color: var(--tb-teal);
+.bb-stat-box .big-num {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-top: 0.3rem;
 }
 
 footer {
     background: #FFFFFF;
-    border-top: 1px solid var(--tb-border);
-    padding: 1.5rem 0;
+    border-top: 1px solid var(--bb-border);
+    padding: 1.1rem 0;
     margin-top: 3rem;
 }

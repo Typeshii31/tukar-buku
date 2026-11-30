@@ -96,5 +96,5 @@ INSERT IGNORE INTO users (id, nama_lengkap, npm, program_studi, email, whatsapp,
 INSERT IGNORE INTO books (id, user_id, category_id, judul_buku, penulis, kondisi_buku, lokasi_kampus, preferensi_tukar, foto_buku, status_buku) VALUES
 (1, 2, 1, 'Dasar Pemrograman Web Dinamis Menggunakan PHP', 'Abdul Kadir', 'Seperti Baru', 'Perpustakaan Kampus D', 'Buku Basis Data atau Algoritma & Struktur Data', 'demo_buku_1.jpg', 'Tersedia'),
 (2, 4, 2, 'Kalkulus Jilid 1 (Edisi Kesembilan)', 'Purcell & Varberg', 'Baik', 'Kantin Gedung 4 Kampus D', 'Buku Pengantar Akuntansi atau Statistika Dasar', 'demo_buku_2.jpg', 'Tersedia'),
-(3, 2, 1, 'Rekayasa Perangkat Lunak Terstruktur', 'Rosa A.S & M. Shalahuddin', 'Baru', 'Lobby Gedung 2 Kampus E', 'Novel fiksi sains atau buku Manajemen Proyek TI', 'demo_buku_3.jpg', 'Tersedia'),
+(3, 2, 1, 'Analisis dan Perancangan Sistem Informasi', 'Jogiyanto Hartono', 'Baru', 'Lobby Gedung 2 Kampus E', 'Novel fiksi sains atau buku Manajemen Proyek TI', 'demo_buku_3.jpg', 'Tersedia'),
 (4, 4, 3, 'Pengantar Manajemen & Bisnis Modern', 'T. Hani Handoko', 'Baik', 'Perpustakaan Kampus E', 'Buku Komunikasi Bisnis atau Ekonomi Mikro', 'demo_buku_4.jpg', 'Tersedia');
